@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dekoder Sederhana - Fungsi Invers dalam Kriptografi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Dekoder Sederhana</h1>
+            <p>Fungsi Invers dalam Kriptografi - Pengamanan Data Sehari-hari</p>
+        </div>
+
+        <div class="content">
+            <div class="theory-section">
+                <h2>📚 Konsep Matematika: Fungsi Invers dalam Kriptografi</h2>
+                <p>Dalam kriptografi, fungsi enkripsi dan dekripsi adalah pasangan fungsi invers yang sempurna:</p>
+                
+                <div class="math-formula">
+                    f(x) = Fungsi Enkripsi (mengubah pesan asli menjadi kode)<br>
+                    f⁻¹(x) = Fungsi Dekripsi (mengubah kode kembali ke pesan asli)
+                </div>
+
+                <div class="math-formula">
+                    f(f⁻¹(x)) = x &nbsp;&nbsp;dan&nbsp;&nbsp; f⁻¹(f(x)) = x
+                </div>
+
+                <p style="margin-top: 15px;">
+                    <strong>Contoh dalam Kehidupan Sehari-hari:</strong><br>
+                    • WhatsApp mengenkripsi pesan Anda sebelum dikirim<br>
+                    • Penerima mendekripsi pesan untuk membaca isi aslinya<br>
+                    • ATM mengenkripsi PIN Anda saat transaksi<br>
+                    • Website HTTPS mengamankan data login Anda
+                </p>
+            </div>
+
+            <div class="demo-section">
+                <div class="demo-card">
+                    <h3>🔒 ENKRIPSI (Fungsi f)</h3>
+                    <div class="input-group">
+                        <label for="plaintext">Pesan Asli:</label>
+                        <textarea id="plaintext" rows="3" placeholder="Masukkan pesan yang ingin dienkripsi...">HALO DUNIA</textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="key">Kunci (1-25):</label>
+                        <input type="number" id="key" min="1" max="25" value="3">
+                    </div>
+                    <button class="btn" onclick="encrypt()">🔐 ENKRIPSI</button>
+                    <div class="result" id="encrypted-result">Hasil enkripsi akan muncul di sini...</div>
+                </div>
+
+                <div class="demo-card">
+                    <h3>🔓 DEKRIPSI (Fungsi f⁻¹)</h3>
+                    <div class="input-group">
+                        <label for="ciphertext">Pesan Terenkripsi:</label>
+                        <textarea id="ciphertext" rows="3" placeholder="Masukkan pesan terenkripsi..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="decryptKey">Kunci Dekripsi:</label>
+                        <input type="number" id="decryptKey" min="1" max="25" value="3">
+                    </div>
+                    <button class="btn" onclick="decrypt()">🔓 DEKRIPSI</button>
+                    <div class="result" id="decrypted-result">Hasil dekripsi akan muncul di sini...</div>
+                </div>
+            </div>
+
+            <div class="arrow">⬇️ DEMONSTRASI OTOMATIS ⬇️</div>
+
+            <div class="examples">
+                <h3>🎯 Contoh Aplikasi Nyata dalam Informatika</h3>
+                
+                <div class="example-item">
+                    <strong>1. Keamanan Password</strong><br>
+                    <code>Hash(password) → Enkripsi → Penyimpanan Database</code><br>
+                    <code>Input Login → Hash → Verifikasi dengan Database</code>
+                </div>
+
+                <div class="example-item">
+                    <strong>2. HTTPS/SSL</strong><br>
+                    <code>Data → Enkripsi RSA → Transmisi Aman → Dekripsi → Data Asli</code>
+                </div>
+
+                <div class="example-item">
+                    <strong>3. Blockchain/Cryptocurrency</strong><br>
+                    <code>Transaksi → Hash → Block → Verifikasi → Validasi</code>
+                </div>
+            </div>
+
+            <div class="cipher-methods">
+                <div class="method-card">
+                    <h4>🔤 Caesar Cipher</h4>
+                    <p>Metode yang digunakan di demo ini. Setiap huruf digeser sejumlah posisi dalam alfabet. Julius Caesar menggunakan pergeseran 3 untuk komunikasi militer.</p>
+                </div>
+
+                <div class="method-card">
+                    <h4>🔑 Modern Encryption</h4>
+                    <p>AES, RSA, dan algoritma modern menggunakan prinsip yang sama: ada fungsi enkripsi dan dekripsi yang saling invers.</p>
+                </div>
+
+                <div class="method-card">
+                    <h4>📱 Aplikasi Sehari-hari</h4>
+                    <p>WhatsApp, Telegram, Banking Apps, dan hampir semua aplikasi modern menggunakan enkripsi untuk melindungi data pengguna.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
